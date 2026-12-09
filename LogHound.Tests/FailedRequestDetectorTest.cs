@@ -19,7 +19,7 @@ public class FailedRequestDetectorTests
         };
     }
 
-    // 1. Ровно threshold записей в окне — находка есть
+
     [Fact]
     public void Detect_ExactlyThresholdEntriesWithinWindow_FindsAttack()
     {
@@ -42,7 +42,6 @@ public class FailedRequestDetectorTests
         Assert.Equal(DateTimeOffset.UnixEpoch.AddSeconds(10), finding.Last);
     }
 
-    // 2. На одну запись меньше threshold — находки нет
     [Fact]
     public void Detect_OneEntryBelowThreshold_DoesNotFindAttack()
     {
@@ -59,7 +58,6 @@ public class FailedRequestDetectorTests
         Assert.Empty(findings);
     }
 
-    // 3. Записи подряд, но шире окна — находки нет
     [Fact]
     public void Detect_EntriesSpreadWiderThanWindow_DoesNotFindAttack()
     {
@@ -77,7 +75,6 @@ public class FailedRequestDetectorTests
         Assert.Empty(findings);
     }
 
-    // 4. Два IP — атака только у одного
     [Fact]
     public void Detect_TwoIps_FindsAttackOnlyForOneIp()
     {
@@ -98,7 +95,6 @@ public class FailedRequestDetectorTests
         Assert.Equal(3, finding.Count);
     }
 
-    // 5. Записи пришли не по порядку времени
     [Fact]
     public void Detect_UnsortedEntries_UsesChronologicalOrder()
     {
@@ -118,7 +114,6 @@ public class FailedRequestDetectorTests
         Assert.Equal(DateTimeOffset.UnixEpoch.AddSeconds(10), finding.Last);
     }
 
-    // 6. Коды 401 и 403 считаются вместе
     [Fact]
     public void Detect_401And403_CountsBothCodesTogether()
     {
@@ -136,7 +131,6 @@ public class FailedRequestDetectorTests
         Assert.Equal(3, finding.Count);
     }
 
-    // 7. Только код 401 — код 403 не учитывается
     [Fact]
     public void Detect_Only401Selected_DoesNotCount403()
     {
