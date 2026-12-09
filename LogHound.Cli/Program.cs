@@ -10,6 +10,7 @@ namespace LogHound.Cli
             var codes = new HashSet<int> { 401 };
             int threshold = 5;
             int windowSeconds = 60;
+            string? reportPath = null;
 
             for (int i = 0; i < args.Length; i++)
             {
@@ -47,6 +48,15 @@ namespace LogHound.Cli
                         Console.WriteLine("Ошибка: значение --window должно быть корректным числом.");
                         return 1;
                     }
+                }
+                else if (args[i] == "--report")
+                {
+                    if (i + 1 >= args.Length || string.IsNullOrWhiteSpace(args[i + 1]))
+                    {
+                        Console.WriteLine("Ошибка: не указан путь к файлу отчёта после --report.");
+                        return 1;
+                    }
+                    reportPath = args[++i];
                 }
                 else if (filePath == null)
                 {
@@ -100,6 +110,25 @@ namespace LogHound.Cli
             {
                 Console.WriteLine($"{f.Ip} — {f.Count} запросов (с {f.First:o} по {f.Last:o})");
             }
+
+            if (reportPath != null)
+            {
+                try
+                {
+                    var lines = new List<string> { "ip,count,first,last" };
+                    foreach (var f in findings)
+                    {
+                        lines.Add($"{f.Ip},{f.Count},{f.First:o},{f.Last:o}");
+                    }
+                    File.WriteAllLines(reportPath, lines);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Ошибка при записи отчёта: {ex.Message}");
+                    return 1;
+                }
+            }
+
 
             return 0;
         }
