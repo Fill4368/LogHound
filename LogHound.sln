@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LogHound.Cli", "LogHound.Cl
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LogHound.Tests", "LogHound.Tests\LogHound.Tests.csproj", "{B3B2D0BE-99B5-4D98-88AC-2EA0980DD723}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LogHound.Generator", "LogHound.Generator\LogHound.Generator.csproj", "{0DC67E12-2037-4D96-A421-5A622D17D96D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -55,6 +57,18 @@ Global
 		{B3B2D0BE-99B5-4D98-88AC-2EA0980DD723}.Release|x64.Build.0 = Release|Any CPU
 		{B3B2D0BE-99B5-4D98-88AC-2EA0980DD723}.Release|x86.ActiveCfg = Release|Any CPU
 		{B3B2D0BE-99B5-4D98-88AC-2EA0980DD723}.Release|x86.Build.0 = Release|Any CPU
+		{0DC67E12-2037-4D96-A421-5A622D17D96D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0DC67E12-2037-4D96-A421-5A622D17D96D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0DC67E12-2037-4D96-A421-5A622D17D96D}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{0DC67E12-2037-4D96-A421-5A622D17D96D}.Debug|x64.Build.0 = Debug|Any CPU
+		{0DC67E12-2037-4D96-A421-5A622D17D96D}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{0DC67E12-2037-4D96-A421-5A622D17D96D}.Debug|x86.Build.0 = Debug|Any CPU
+		{0DC67E12-2037-4D96-A421-5A622D17D96D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0DC67E12-2037-4D96-A421-5A622D17D96D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0DC67E12-2037-4D96-A421-5A622D17D96D}.Release|x64.ActiveCfg = Release|Any CPU
+		{0DC67E12-2037-4D96-A421-5A622D17D96D}.Release|x64.Build.0 = Release|Any CPU
+		{0DC67E12-2037-4D96-A421-5A622D17D96D}.Release|x86.ActiveCfg = Release|Any CPU
+		{0DC67E12-2037-4D96-A421-5A622D17D96D}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
