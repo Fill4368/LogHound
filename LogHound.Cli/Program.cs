@@ -11,10 +11,20 @@ namespace LogHound.Cli
             int threshold = 5;
             int windowSeconds = 60;
             string? reportPath = null;
+            string mode = "failed";
 
             for (int i = 0; i < args.Length; i++)
             {
-                if (args[i] == "--codes")
+                if (args[i] == "--mode")
+                {
+                    if (i + 1 >= args.Length || (args[i + 1] != "failed" && args[i + 1] != "scan"))
+                    {
+                        Console.WriteLine("Ошибка: значение --mode должно быть 'failed' или 'scan'.");
+                        return 1;
+                    }
+                    mode = args[++i];
+                }
+                else if (args[i] == "--codes")
                 {
                     if (i + 1 >= args.Length)
                     {
@@ -102,13 +112,30 @@ namespace LogHound.Cli
                 return 1;
             }
 
-            var detector = new FailedRequestDetector();
-            var findings = detector.Detect(entries, codes, threshold, TimeSpan.FromSeconds(windowSeconds));
+            IReadOnlyList<Finding> findings;
 
-            Console.WriteLine($"Подозрительных IP: {findings.Count}");
-            foreach (var f in findings)
+            if (mode == "scan")
             {
-                Console.WriteLine($"{f.Ip} — {f.Count} запросов (с {f.First:o} по {f.Last:o})");
+                var detector = new ScanDetector();
+                findings = detector.Detect(entries, threshold, TimeSpan.FromSeconds(windowSeconds));
+            }
+            else
+            {
+                var detector = new FailedRequestDetector();
+                findings = detector.Detect(entries, codes, threshold, TimeSpan.FromSeconds(windowSeconds));
+            }
+
+            if (findings.Count == 0)
+            {
+                Console.WriteLine("Подозрительной активности не найдено");
+            }
+            else
+            {
+                Console.WriteLine($"Подозрительных IP: {findings.Count}");
+                foreach (var f in findings)
+                {
+                    Console.WriteLine($"{f.Ip} — {f.Count} запросов (с {f.First:o} по {f.Last:o})");
+                }
             }
 
             if (reportPath != null)
@@ -128,7 +155,6 @@ namespace LogHound.Cli
                     return 1;
                 }
             }
-
 
             return 0;
         }
