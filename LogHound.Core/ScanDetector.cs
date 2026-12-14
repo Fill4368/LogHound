@@ -7,7 +7,7 @@ namespace LogHound.Core
         public IReadOnlyList<Finding> Detect(IEnumerable<LogEntry> entries, int threshold, TimeSpan window)
         {
             if (threshold < 1)
-                throw new ArgumentOutOfRangeException(nameof(threshold), "threshold must be at least 1.");
+                throw new ArgumentOutOfRangeException(nameof(threshold), "Порог должен быть хотя бы 1.");
             if (entries is null)
                 throw new ArgumentNullException(nameof(entries));
 
