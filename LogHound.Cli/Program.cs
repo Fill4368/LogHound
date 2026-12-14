@@ -1,4 +1,5 @@
-﻿using LogHound.Core;
+﻿using System.Text.Json;
+using LogHound.Core;
 
 namespace LogHound.Cli
 {
@@ -12,6 +13,7 @@ namespace LogHound.Cli
             int windowSeconds = 60;
             string? reportPath = null;
             string mode = "failed";
+            string format = "text";
 
             for (int i = 0; i < args.Length; i++)
             {
@@ -68,6 +70,15 @@ namespace LogHound.Cli
                     }
                     reportPath = args[++i];
                 }
+                else if (args[i] == "--format")
+                {
+                    if (i + 1 >= args.Length || (args[i + 1] != "text" && args[i + 1] != "json"))
+                    {
+                        Console.WriteLine("Ошибка: значение --format должно быть 'text' или 'json'.");
+                        return 1;
+                    }
+                    format = args[++i];
+                }
                 else if (filePath == null)
                 {
                     filePath = args[i];
@@ -102,9 +113,12 @@ namespace LogHound.Cli
                     }
                 }
 
-                Console.WriteLine($"Всего строк: {totalLines}");
-                Console.WriteLine($"Разобрано: {parsedLines}");
-                Console.WriteLine($"Не разобрано: {unparsedLines}");
+                if (format == "text")
+                {
+                    Console.WriteLine($"Всего строк: {totalLines}");
+                    Console.WriteLine($"Разобрано: {parsedLines}");
+                    Console.WriteLine($"Не разобрано: {unparsedLines}");
+                }
             }
             catch (Exception ex)
             {
@@ -125,7 +139,19 @@ namespace LogHound.Cli
                 findings = detector.Detect(entries, codes, threshold, TimeSpan.FromSeconds(windowSeconds));
             }
 
-            if (findings.Count == 0)
+            if (format == "json")
+            {
+                var payload = findings.Select(f => new
+                {
+                    ip = f.Ip,
+                    count = f.Count,
+                    first = f.First,
+                    last = f.Last
+                });
+
+                Console.WriteLine(JsonSerializer.Serialize(payload));
+            }
+            else if (findings.Count == 0)
             {
                 Console.WriteLine("Подозрительной активности не найдено");
             }
